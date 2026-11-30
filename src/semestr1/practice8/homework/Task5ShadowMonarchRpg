@@ -20,7 +20,7 @@ public class Task5ShadowMonarchRpg {
        System.out.println("========== ПОЧАТОК РЕЙДУ ==========");
        System.out.println(monarch);
 
-       // БІЙ З ЕЛІТНИМ ЛИЦАРЕМ
+
        System.out.println("\n========== БІЙ З ІГРІСОМ ==========");
 
        int round = 1;
