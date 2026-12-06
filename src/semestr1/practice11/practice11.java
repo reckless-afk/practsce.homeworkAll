@@ -1,7 +1,7 @@
 package semestr1.practice11;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Arrays;
 public class practice11 {
     public static void main(String[] args) {
         System.out.println("Завдання 1");
@@ -26,7 +26,7 @@ public class practice11 {
         temperatures();
 
         System.out.println("Завдання 7");
-        List<Integer>digits = extractDigitsFromText("Server-04: CPU 85%, RAM 16GB");
+        List<Integer> digits = extractDigitsFromText("Server-04: CPU 85%, RAM 16GB");
         parseDoubles();
         System.out.println("Цифри: " + digits);
 
@@ -38,17 +38,130 @@ public class practice11 {
 
         System.out.println("Завдання 10");
         List<Integer> capacities = traceArrayListCapacity(100);
+
+        System.out.println("Завдання 11");
+        Object[] oldData = new Object[10];
+        oldData[0] = 1;
+        oldData[1] = 2;
+        oldData[2] = 3;
+        oldData[3] = 4;
+        oldData[4] = 5;
+        oldData[5] = 6;
+        oldData[6] = 7;
+        oldData[7] = 8;
+        oldData[8] = 9;
+        oldData[9] = 10;
+        growArrayManually(oldData);
+
+        System.out.println("Завдання 12");
+        pipeline();
+
+        System.out.println("Завдання 13");
+        speeds();
+
+        System.out.println("Завдання 14");
+        SimpleArrayList list = new SimpleArrayList();
+        System.out.println("Початково: size = " + list.size() + ", capacity = " + list.getCapacity());
+        for (int i = 1; i <= 12; i++) {
+            list.add(i);
+            if (i == 10 || i == 12) {
+                System.out.println("Після " + i + " елементів: size = " + list.size()
+                        + ", capacity = " + list.getCapacity());
+            }
+        }
+        System.out.println("Завдання 14");
+        SimpleArrayList list1 = new SimpleArrayList();
+        System.out.println("Початково: size = " + list.size() + ", capacity = " + list.getCapacity());
+
+        for (int i = 1; i <= 12; i++) {
+            list.add(i);
+            if (i == 10 || i == 12) {
+                System.out.println("Після " + i + " елементів: size = " + list.size()
+                        + ", capacity = " + list.getCapacity());
+            }
+        }
+
+
     }
+
+
+
+    public static void speeds() {
+        ArrayList<Integer> speeds = new ArrayList<>(List.of(60, 85, 110, 95, 130));
+        speeds.get(0);
+        System.out.println(speeds.size() / 2);
+        speeds.get(2);
+        System.out.println("Центральний: " + speeds.get(speeds.size() / 2));
+        speeds.get(4);
+        System.out.println(speeds.size() - 1);
+        for(int i = 0; i <
+                speeds.size(); i++){
+            if(speeds.get(i) >= 100){
+                Integer old = speeds.set(i,100);
+                System.out.println("Індекс " + i + ": було " + old + ", стало 100");
+            }
+        }
+        System.out.println("Список після обмеження: " + speeds);
+    }
+
+
+
+        public static void pipeline(){
+            ArrayList<String> pipeline = new ArrayList<>();
+        pipeline.add("Compile");
+        pipeline.add("Package");
+        pipeline.add("Deploy");
+
+            pipeline.add(0, "Checkout Git");
+            System.out.println(pipeline + ", size = " + pipeline.size());
+            pipeline.add(2, "Run Unit Tests");
+            System.out.println(pipeline + ", size = " + pipeline.size());
+
+        }
+        public static void insertElement() {
+
+            Object[] data = {1, 2, 3, 4, 5};
+
+            Object[] newData = new Object[data.length + 1];
+
+            System.arraycopy(data, 0, newData, 0, 2);
+
+            newData[2] = 99;
+
+            System.arraycopy(data, 2, newData, 3, data.length - 2);
+
+            System.out.println("Масив після вставки:");
+            System.out.println(Arrays.toString(newData));
+        }
+
+    public static Object[] growArrayManually(Object[] oldData) {
+
+        Object[] newData = new Object[15];
+
+        System.arraycopy(oldData, 0, newData, 0, oldData.length);
+
+        newData[10] = 11;
+        System.out.println("Старый массив:");
+        System.out.println(Arrays.toString(oldData));
+
+        System.out.println("Новый массив:");
+        System.out.println(Arrays.toString(newData));
+
+        return newData;
+    }
+
+
+
+
     public static List<Integer> traceArrayListCapacity(int elementsCount) {
         ArrayList<Integer> capacities = new ArrayList<>();
         int capacity = 10;
         capacities.add(capacity);
 
         return capacities;
+
+
     }
-
-
-
 
 
 
@@ -76,15 +189,6 @@ public class practice11 {
         System.out.println(Integer.parseInt("101010", 2));
         System.out.println(Integer.parseInt("FF", 16));
     }
-
-
-
-
-
-
-
-
-
 
 
 
